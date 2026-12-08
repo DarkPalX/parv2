@@ -21,6 +21,7 @@ use App\parDetails;
 use App\Remarks;
 use App\Items;
 use App\Logs;
+use App\Contractor;
 
 class ParController extends Controller {
 
@@ -142,7 +143,12 @@ class ParController extends Controller {
             'accountable' => request('accountable')
         ]);
 
-        return view('par.index',compact('datas','close_data','bookValues'));
+        $contractors = Contractor::select('contractor_id', 'contractor_fname', 'contractor_lname', 'contractor_mname', 'contractor_dept')
+            ->orderBy('contractor_lname')
+            ->orderBy('contractor_fname')
+            ->get();
+
+        return view('par.index',compact('datas','close_data','bookValues','contractors'));
 
     }   
     
@@ -688,7 +694,23 @@ class ParController extends Controller {
 // Transfer Accountability
     public function auto_transfer_item(Request $req){
 
-        $emp  = explode(' - ', $req->emp);
+        // This project uses an older Laravel version without Request::boolean().
+        $isContractor = (string) $req->input('is_contractor', '0') === '1';
+        $emp = explode(' - ', (string) $req->emp, 2);
+        $contractor = null;
+
+        if ($isContractor) {
+            $contractor = Contractor::where('contractor_id', $emp[0] ?? '')->first();
+            if (!$contractor) {
+                return back()->with('error', 'Please select a valid contractor from the contractor list.');
+            }
+
+            $empName = $contractor->contractor_fname.','.$contractor->contractor_mname.' '.$contractor->contractor_lname;
+            $empDept = $contractor->contractor_dept;
+        } else {
+            $empName = $emp[1] ?? null;
+            $empDept = $req->emp_dept;
+        }
 
         $lock = accountabilityDetails::where('item', $req->iid)->where('header_id', $req->hid)->first();
         
@@ -712,11 +734,12 @@ class ParController extends Controller {
             $item_data = accountabilityHeaders::create([
                 'ptype' => 'transfer',
                 'ref_par' => $req->hid,
-                'employee_id' => $req->dept != '' ? 0 : ($emp[0] ?? null),
-                'emp_name' => $req->dept != '' ? '' : ($emp[1] ?? null),
+                'employee_id' => ($req->dept != '' || $isContractor) ? 0 : ($emp[0] ?? null),
+                'emp_name' => $req->dept != '' ? '' : $empName,
                 'dept_id' => $emp[0] != '' ? 0 : $req->dept,
                 'is_dept' => $req->dept != '' ? '1' : '0',
-                'dept' => $req->emp_dept,
+                'dept' => $empDept,
+                'isContractor' => $isContractor ? 1 : 0,
                 'document_date' => Carbon::today(),
                 'date_transfer' => date('Y-m-d H:i:s'),
                 'added_by' => Auth::user()->domainAccount,

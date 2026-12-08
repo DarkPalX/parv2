@@ -65,7 +65,7 @@ class ExportPerPersonal implements FromCollection, WithHeadings
             'Total Cost',
             '50% Purchase Cost',
             'Book Value',
-            'Chargeable Cost',
+            'Transfer Charge',
             'Encoder'
         ];
     }

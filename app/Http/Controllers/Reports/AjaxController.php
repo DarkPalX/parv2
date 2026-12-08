@@ -132,7 +132,7 @@ class AjaxController extends Controller
                                         <th style='width:7%;'> Total Cost </th>
                                         <th style='width:9%;'> 50% Purchase Cost </th>
                                         <th style='width:9%;'> Book Value </th>
-                                        <th style='width:9%;'> Chargeable Cost </th>
+                                        <th style='width:9%;'> Transfer Charge </th>
                                         <th style='width:9%;'> Encoder </th>
                                     </thead>";
             
@@ -265,7 +265,7 @@ class AjaxController extends Controller
                                             <th class='wd-5p'> Total Cost </th>
                                             <th class='wd-8p'> 50% Purchase Cost </th>
                                             <th class='wd-8p'> Book Value </th>
-                                            <th class='wd-8p'> Chargeable Cost </th>
+                                            <th class='wd-8p'> Transfer Charge </th>
                                             <th class='wd-5p'> Encoder </th>
                                         </tr>
                                     </thead>";

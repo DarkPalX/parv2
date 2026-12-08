@@ -136,6 +136,9 @@
 
 
 <div class="modal effect-scale" id="transfer-item" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <script>
+        window.parContractors = {!! json_encode($contractors ?? []) !!};
+    </script>
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -152,9 +155,14 @@
                     <input type="hidden" name="cost" id="icost">
                     <input type="hidden" name="xid" class="xid">
                     <input type="hidden" class="dept" name="isdept" id="isdept">
+                    <input type="hidden" name="is_contractor" id="is_contractor" value="0">
                     
                     <div class="form-group" id="personaldiv" style="display: none;">
                         <label class="tx-10 tx-uppercase tx-medium tx-spacing-1 mg-b-5 tx-color-03">Transfer To (Personal)<i class="tx-danger">*</i></label>
+                        <div class="custom-control custom-checkbox mg-b-10">
+                            <input type="checkbox" class="custom-control-input" id="transfer_to_contractor" value="1">
+                            <label class="custom-control-label" for="transfer_to_contractor">Transfer to contractor</label>
+                        </div>
                         <div class="wd-md-100p">
                             <input type="search" name="emp" id="employees" class="form-control employees-input" placeholder="Search Lastname/ID of employee to search">
                             <span><img style="display: none;" id="emp_spinner" class="wd-15p mg-t-4" src="{{ asset('assets/img/spinner/spinner5.gif') }}" alt=""></span>

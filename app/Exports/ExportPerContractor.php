@@ -105,7 +105,7 @@ class ExportPerContractor implements FromCollection, WithHeadings
             'PAR #', 'Contractor', 'Accountable', 'Department', 'Document Date',
             'Issuance Date', 'Aging', 'Serial #', 'Batch/QR #', 'Stock Code',
             'Description', 'Expense Type', 'Document Status', 'Item Status', 'Qty', 'Cost',
-            '50% Purchase Cost', 'Book Value', 'Chargeable Cost', 'Added By'
+            '50% Purchase Cost', 'Book Value', 'Transfer Charge', 'Added By'
         ];
     }
 }

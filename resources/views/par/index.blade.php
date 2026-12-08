@@ -407,7 +407,7 @@
     <script src="{{ asset('assets/lib/select2/js/select2.min.js') }}"></script>
     <script src="{{ asset('scripts/tooltips.js') }}"></script>
     <script src="{{ asset('scripts/select2.js') }}"></script>
-    <script src="{{ asset('scripts/transfer.js') }}"></script>
+    <script src="{{ asset('scripts/transfer.js') }}?v=20261112"></script>
 
 
 
@@ -583,6 +583,11 @@ $('.employees-input').keydown(function(){
 });
 
 function doneTypingEmployee(){
+    // Contractor transfers use the local PAR contractors table, not HRIS.
+    if ($('#transfer_to_contractor').is(':checked')) {
+        return;
+    }
+
     var query = $('.employees-input').val();
     var _token = $('input[name="_token"]').val();
     $.ajax({

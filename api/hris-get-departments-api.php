@@ -31,6 +31,22 @@
     $conn_a['agusan']['uname'] = 'sa';
     $conn_a['agusan']['pword'] = 'P@ssw0rd';	
 
+    
+    // SOFPRO
+    $conn_a['agusan']['type'] = 'sqlsrv';
+    $conn_a['agusan']['host'] = 'HOSOFTPROVMTEST\sofpro';
+    $conn_a['agusan']['name'] = 'hris_sofpro';
+    $conn_a['agusan']['uname'] = 'sa';
+    $conn_a['agusan']['pword'] = 'ez!snE@_%3)<:<H';
+
+    
+    // SOFPRO LIVE
+    // $conn_a['agusan']['type'] = 'sqlsrv';
+    // $conn_a['agusan']['host'] = 'MLSOFTPROVM';
+    // $conn_a['agusan']['name'] = 'hris_sofpro';
+    // $conn_a['agusan']['uname'] = 'app_sofrohris';
+    // $conn_a['agusan']['pword'] = 'wk-25]h\Hj,#';
+
     try {
         $pdo = new PDO(
             $conn_a['agusan']['type'] . ":Server=" . $conn_a['agusan']['host'] . ";Database=" . $conn_a['agusan']['name'],
@@ -45,7 +61,9 @@
 
     try {
         // Run your exact distinct query ordered alphabetically
-        $sql = "SELECT DISTINCT DeptDesc FROM JUNDRIE_EmpReports WHERE Active = 1 ORDER BY DeptDesc";
+        // $sql = "SELECT DISTINCT DeptDesc FROM JUNDRIE_EmpReports WHERE Active = 1 ORDER BY DeptDesc";
+        $sql = "SELECT DISTINCT department_name FROM departments WHERE status = 1 ORDER BY department_name";
+
         $stmt = $pdo->query($sql);
         $departments = $stmt->fetchAll(PDO::FETCH_COLUMN, 0);
 

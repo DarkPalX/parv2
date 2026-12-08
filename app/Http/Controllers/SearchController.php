@@ -73,7 +73,12 @@ class SearchController extends Controller
         if($request->get('query'))
         {
             $query = $request->get('query');
-            $data  = Contractor::where('contractor_lname','LIKE',"$query%")->get();
+            $data  = Contractor::where(function ($builder) use ($query) {
+                $builder->where('contractor_id', 'LIKE', "%$query%")
+                    ->orWhere('contractor_fname', 'LIKE', "%$query%")
+                    ->orWhere('contractor_mname', 'LIKE', "%$query%")
+                    ->orWhere('contractor_lname', 'LIKE', "%$query%");
+            })->orderBy('contractor_lname')->orderBy('contractor_fname')->get();
             
             $output = '<ul class="dropdown-menu wd-100p" style="display:block; position:relative">';
             // <span style='display:none;'>=".$rowempdata['DeptDesc'].'</span>
@@ -84,6 +89,35 @@ class SearchController extends Controller
 
             echo $output;
         }
+    }
+
+    /**
+     * Contractor lookup for PAR transfers. This intentionally queries the
+     * local PAR database, not the HRIS service.
+     */
+    public function fetch_contractor(Request $request)
+    {
+        $query = trim((string) $request->get('query'));
+
+        if ($query === '') {
+            return response('');
+        }
+
+        $data = Contractor::where(function ($builder) use ($query) {
+            $builder->where('contractor_id', 'LIKE', "%{$query}%")
+                ->orWhere('contractor_fname', 'LIKE', "%{$query}%")
+                ->orWhere('contractor_mname', 'LIKE', "%{$query}%")
+                ->orWhere('contractor_lname', 'LIKE', "%{$query}%");
+        })->orderBy('contractor_lname')->orderBy('contractor_fname')->get();
+
+        $output = '<ul class="dropdown-menu wd-100p" style="display:block; position:relative">';
+        foreach ($data as $row) {
+            $name = trim($row->contractor_fname.' '.$row->contractor_mname.' '.$row->contractor_lname);
+            $output .= '<li class="cont_li"><a href="#">'.e($row->contractor_id.' - '.$name).'</a></li>';
+        }
+        $output .= '</ul>';
+
+        return response($output);
     }
 
     public function fecth_accountable(Request $request)

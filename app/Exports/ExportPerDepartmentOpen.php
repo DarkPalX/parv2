@@ -91,7 +91,7 @@ class ExportPerDepartmentOpen implements FromQuery, WithMapping, WithHeadings
             'Cost',
             '50% Purchase Cost',
             'Book Value',
-            'Chargeable Cost',
+            'Transfer Charge',
             'Added By'
         ];
     }

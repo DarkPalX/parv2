@@ -120,7 +120,7 @@
                 <th>Issuance Date</th><th>Aging</th><th>Serial #</th><th>Ref Doc</th>
                 <th>Stock Code</th><th>Description</th><th>Expense Type</th>
                 <th>PAR Status</th><th>Item Status</th><th>Qty</th><th>Cost</th>
-                <th>50% Purchase Cost</th><th>Book Value</th><th>Chargeable Cost</th><th>Added by</th>
+                <th>50% Purchase Cost</th><th>Book Value</th><th>Transfer Charge</th><th>Added by</th>
             </tr>
         </thead>
         <tbody>

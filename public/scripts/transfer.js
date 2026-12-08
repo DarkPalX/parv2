@@ -25,24 +25,48 @@
 $(document).ready(function(){
     var typingTimer;
 
-	$('#employees').keydown(function(){
-	    $('#emp_spinner').show();
+	$('#transfer-item #employees').keydown(function(){
+	    $('#transfer-item #emp_spinner').show();
 	    clearTimeout(typingTimer);
 	    typingTimer = setTimeout(doneTypingEmployee, 1000);
 	});
 
 	function doneTypingEmployee(){
-	    var query = $('#employees').val();
+	    var query = $('#transfer-item #employees').val();
 	    var _token = $('input[name="_token"]').val();
+        var contractor = $('#transfer_to_contractor').is(':checked');
+
+        if (contractor) {
+            var search = query.toLowerCase();
+            var matches = (window.parContractors || []).filter(function (row) {
+                return [row.contractor_id, row.contractor_fname, row.contractor_mname, row.contractor_lname]
+                    .join(' ')
+                    .toLowerCase()
+                    .indexOf(search) !== -1;
+            });
+
+            var output = '<ul class="dropdown-menu wd-100p" style="display:block; position:relative">';
+            matches.forEach(function (row) {
+                var name = [row.contractor_fname, row.contractor_mname, row.contractor_lname]
+                    .filter(Boolean)
+                    .join(' ');
+                output += '<li class="cont_li"><a href="#">' + row.contractor_id + ' - ' + name + '</a></li>';
+            });
+            output += '</ul>';
+            $('#transfer-item #emp_spinner').hide();
+            $('#transfer-item #employee_list').html(output).fadeIn();
+            return;
+        }
+
 	    $.ajax({
 	        url: "/employee/fetch",
 	        method: "POST",
 	        data: { query :query, _token:_token },
 	        success: function(data)
 	        {
-	            $('#emp_spinner').hide();
-	            $('#employee_list').fadeIn();
-	            $('#employee_list').html(data);
+            $('#transfer-item #emp_spinner').hide();
+            $('#transfer-item #employee_list').fadeIn();
+            $('#transfer-item #employee_list').html(data);
 	        }
 	    })
 	}
@@ -70,16 +94,32 @@ $(document).ready(function(){
     }
 });
 
+$(document).on('change', '#transfer_to_contractor', function () {
+    var contractor = $(this).is(':checked');
+    $('#transfer-item #employees').val('').attr('placeholder', contractor
+        ? 'Search contractor ID or last name'
+        : 'Search Lastname/ID of employee to search');
+    $('#transfer-item #dept').val('');
+    $('#transfer-item #employee_list').empty().hide();
+    $('#transfer-item #is_contractor').val(contractor ? '1' : '0');
+});
+
 
 
 $(document).on('click','.emp_li',function(){
     var emp = $(this).text();
     var i = emp.split("=");
 
-    $('#employees').val(i[0]);
-    $('#dept').val(i[1]);
+    $('#transfer-item #employees').val(i[0]);
+    $('#transfer-item #dept').val(i[1]);
     
-    $('#employee_list').fadeOut();
+    $('#transfer-item #employee_list').fadeOut();
+});
+
+$(document).on('click','.cont_li',function(){
+    $('#transfer-item #employees').val($(this).text());
+    $('#transfer-item #dept').val('');
+    $('#transfer-item #employee_list').fadeOut();
 });
 
 $(document).on('click','.dept_li',function(){
@@ -112,6 +152,8 @@ $(document).on("click", ".transfer-item", function () {
     $(".modal-body #icost").val($(this).data('cost'));
     $(".modal-body #isdept").val($(this).data('dept'));
     $(".modal-body .xid").val($(this).data('xid'));
+    $('#transfer-item #transfer_to_contractor').prop('checked', false);
+    $('#transfer-item #is_contractor').val('0');
 
     if($(this).data('dept') == 1){
         $(".modal-body #deptdiv").show();

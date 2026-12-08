@@ -239,6 +239,7 @@ Route::group(['middleware' => ['authenticated', 'rolecheck']], function(){
 	Route::get('/par/details/print/{id}','ApproverController@print');
 
 	Route::post('/employee/fetch', 'SearchController@fecth_employee')->name('employee.fetch');
+	Route::post('/contractor/fetch', 'SearchController@fetch_contractor')->name('contractor.fetch');
 	Route::post('/employee/fetch/add-par', 'SearchController@fetch_employee_add_par')->name('employee.fetch.add-par');
 	Route::post('/accountable/fetch', 'SearchController@fecth_accountable')->name('accountable.fetch');
 	Route::post('/serial_no/fetch', 'SearchController@fetch_serial_no')->name('serial_no.fetch');

@@ -33,6 +33,14 @@ $conn_a['agusan']['name'] = 'SyncHRIS';
 $conn_a['agusan']['uname'] = 'sa';
 $conn_a['agusan']['pword'] = 'P@ssw0rd';	
 
+    
+// SOFPRO
+$conn_a['agusan']['type'] = 'sqlsrv';
+$conn_a['agusan']['host'] = 'HOSOFTPROVMTEST\sofpro';
+$conn_a['agusan']['name'] = 'hris_sofpro';
+$conn_a['agusan']['uname'] = 'sa';
+$conn_a['agusan']['pword'] = 'ez!snE@_%3)<:<H';
+
 
 $result = '';
 
@@ -55,23 +63,39 @@ if(isset($_GET['emp'])){
 		die("Connection failed: " . $e->getMessage());
 	}
 
+	// $sql = "
+	// 	SELECT EmpID, FullName, LName, Active, DeptDesc
+	// 	FROM (
+	// 		SELECT 
+	// 			e.EmpID,
+	// 			e.FullName,
+	// 			e.LName,
+	// 			e.Active,
+	// 			d.DeptDesc,
+	// 			ROW_NUMBER() OVER (PARTITION BY e.EmpID ORDER BY e.ModifiedDate DESC, e.SeqID DESC) AS rn
+	// 		FROM ViewHREmpMaster e
+	// 		LEFT JOIN hrposition p ON p.PositionID = e.PositionID
+	// 		LEFT JOIN hrdepartment d ON d.deptid = e.deptid
+	// 		WHERE e.Active = 1
+	// 		  AND (e.EmpID LIKE ? OR e.LName LIKE ?)
+	// 	) t
+	// 	WHERE rn = 1
+	// ";
+
 	$sql = "
-		SELECT EmpID, FullName, LName, Active, DeptDesc
-		FROM (
-			SELECT 
-				e.EmpID,
-				e.FullName,
-				e.LName,
-				e.Active,
-				d.DeptDesc,
-				ROW_NUMBER() OVER (PARTITION BY e.EmpID ORDER BY e.ModifiedDate DESC, e.SeqID DESC) AS rn
-			FROM ViewHREmpMaster e
-			LEFT JOIN hrposition p ON p.PositionID = e.PositionID
-			LEFT JOIN hrdepartment d ON d.deptid = e.deptid
-			WHERE e.Active = 1
-			  AND (e.EmpID LIKE ? OR e.LName LIKE ?)
-		) t
-		WHERE rn = 1
+		SELECT
+			u.shortid AS EmpID,
+			CONCAT(u.last_name, ', ', u.first_name, ' ', COALESCE(u.middle_name, '')) AS FullName,
+			u.last_name AS LName,
+			u.status AS Active,
+			d.department_name AS DeptDesc
+		FROM users u
+		LEFT JOIN departments d ON d.id = u.department_id
+		WHERE u.status = 1
+		AND (
+			u.shortid LIKE ?
+			OR u.last_name LIKE ?
+		)
 	";
 
 	$empdatasql = $pdoempdata->prepare($sql);

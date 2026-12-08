@@ -154,7 +154,7 @@
                         <th>Cost</th>
                         <th>50% Purchase Cost</th>
                         <th>Book Value</th>
-                        <th>Chargeable Cost</th>
+                        <th>Transfer Charge</th>
                         <th>Added by</th>
                     </tr>
                 </thead>

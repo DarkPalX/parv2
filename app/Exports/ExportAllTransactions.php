@@ -29,6 +29,6 @@ class ExportAllTransactions implements FromQuery, WithMapping, WithHeadings
 
     public function headings(): array
     {
-        return ['Par #', 'Accountable', 'Document Date', 'Issuance Date', 'Aging', 'Serial #', 'Batch/QR #', 'Stock Code', 'Description', 'Expense Type', 'Department', 'Document Status', 'Item Status', 'Qty', 'Cost', 'Total Cost', '50% Purchase Cost', 'Book Value', 'Chargeable Cost', 'Encoder'];
+        return ['Par #', 'Accountable', 'Document Date', 'Issuance Date', 'Aging', 'Serial #', 'Batch/QR #', 'Stock Code', 'Description', 'Expense Type', 'Department', 'Document Status', 'Item Status', 'Qty', 'Cost', 'Total Cost', '50% Purchase Cost', 'Book Value', 'Transfer Charge', 'Encoder'];
     }
 }
